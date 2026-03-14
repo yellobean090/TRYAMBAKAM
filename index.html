@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tryambakam — IIT-JEE & NEET-UG Coaching</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #B8860B;
+    --gold-light: #D4A843;
+    --gold-pale: #F5E6C0;
+    --navy: #0D1B3E;
+    --navy-mid: #1A2F5E;
+    --cream: #FDFAF4;
+    --warm-white: #FFFEF9;
+    --text: #1C1C2E;
+    --text-soft: #4A4A6A;
+    --border: #E8DFC8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(253,250,244,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: 0.04em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--navy);
+    color: #fff !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 4px;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.08em !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold) !important; color: #fff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--warm-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(184,134,11,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(13,27,62,0.04) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--gold-pale);
+    border: 1px solid var(--gold-light);
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before { content: '✦'; }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-soft);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+    padding: 0.9rem 2rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: all 0.25s;
+    border: 2px solid var(--navy);
+  }
+  .btn-primary:hover { background: var(--gold); border-color: var(--gold); }
+  .btn-outline {
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    padding: 0.9rem 2rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-outline:hover { background: var(--navy); color: #fff; }
+
+  .hero-phone {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .hero-phone strong { color: var(--navy); font-size: 1.05rem; }
+  .phone-icon {
+    width: 36px; height: 36px;
+    background: var(--gold-pale);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    position: relative;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-card-stack {
+    position: relative;
+    width: 380px;
+  }
+  .crest {
+    width: 140px;
+    margin: 0 auto 1.5rem;
+    display: block;
+  }
+  .crest-inner {
+    background: linear-gradient(135deg, #C9972A, #F5C842, #B8860B, #E8A830);
+    border-radius: 16px 16px 60px 60px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(184,134,11,0.25), 0 4px 16px rgba(0,0,0,0.1);
+  }
+  .crest-inner::before {
+    content: '⊕';
+    font-size: 2rem;
+    color: rgba(255,255,255,0.9);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .crest-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.12em;
+  }
+
+  .stat-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--gold);
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-top: 0.2rem;
+  }
+
+  /* ── SUBJECTS ── */
+  .subjects {
+    padding: 100px 5%;
+    background: var(--cream);
+  }
+  .section-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .section-tag::before { content: ''; display: block; width: 24px; height: 2px; background: var(--gold); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .section-desc {
+    color: var(--text-soft);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 3rem;
+  }
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .subject-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .subject-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .subject-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(0,0,0,0.09); }
+  .subject-card:hover::after { transform: scaleX(1); }
+  .subject-icon {
+    width: 52px; height: 52px;
+    background: var(--gold-pale);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.25rem;
+  }
+  .subject-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .subject-desc {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  /* ── COURSES ── */
+  .courses {
+    padding: 100px 5%;
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+  .courses::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(184,134,11,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .courses .section-tag { color: var(--gold-light); }
+  .courses .section-tag::before { background: var(--gold-light); }
+  .courses .section-title { color: #fff; }
+  .courses .section-desc { color: rgba(255,255,255,0.55); }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .course-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 2.5rem;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .course-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: var(--gold);
+    transform: translateY(-4px);
+  }
+  .course-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    border-radius: 50px;
+    margin-bottom: 1.25rem;
+  }
+  .course-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.75rem;
+  }
+  .course-name em { color: var(--gold-light); font-style: italic; }
+  .course-desc {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .course-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .course-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+  }
+  .course-features li::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  /* ── CLASSES ── */
+  .classes {
+    padding: 100px 5%;
+    background: var(--cream);
+  }
+  .classes-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+    align-items: center;
+  }
+  .classes-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .class-pill {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+    transition: all 0.25s;
+  }
+  .class-pill:hover { border-color: var(--gold); box-shadow: 0 8px 24px rgba(184,134,11,0.12); }
+  .class-roman {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .class-label {
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    margin-top: 0.25rem;
+  }
+  .class-pill.featured {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+  .class-pill.featured .class-roman { color: #fff; }
+  .class-pill.featured .class-label { color: var(--gold-light); }
+
+  /* ── LOCATION ── */
+  .location-section {
+    padding: 100px 5%;
+    background: var(--warm-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+    align-items: center;
+  }
+  .location-card {
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    border-radius: 24px;
+    padding: 3rem;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .location-card::before {
+    content: '📍';
+    position: absolute;
+    right: 2rem; top: 2rem;
+    font-size: 3rem;
+    opacity: 0.2;
+  }
+  .location-city {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .location-state {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 2rem;
+    letter-spacing: 0.08em;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .contact-icon {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .contact-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 0.06em; }
+  .contact-value { font-size: 1.05rem; font-weight: 600; color: #fff; }
+
+  /* ── WHY US ── */
+  .why-us {
+    padding: 100px 5%;
+    background: var(--cream);
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .why-card {
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: #fff;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .why-card:hover { box-shadow: 0 16px 40px rgba(0,0,0,0.08); transform: translateY(-4px); }
+  .why-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--gold-pale);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .why-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .why-desc { font-size: 0.88rem; color: var(--text-soft); line-height: 1.7; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    padding: 3rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 2px solid var(--gold);
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #fff;
+  }
+  .footer-brand span { color: var(--gold-light); }
+  .footer-copy { font-size: 0.8rem; }
+  .footer-contact { font-size: 0.85rem; }
+  .footer-contact strong { color: var(--gold-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── HAMBURGER ── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+    z-index: 200;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--navy);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 68px; left: 0; right: 0;
+    background: rgba(253,250,244,0.98);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 5% 2rem;
+    z-index: 99;
+    flex-direction: column;
+    gap: 0;
+    transform: translateY(-10px);
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+  }
+  .mobile-menu.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+  .mobile-menu a {
+    display: block;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu .mobile-cta {
+    margin-top: 1rem;
+    background: var(--navy);
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    border-bottom: none;
+  }
+
+  /* ── STICKY CALL BAR (mobile) ── */
+  .sticky-call {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 90;
+    background: var(--navy);
+    padding: 0.85rem 5%;
+    border-top: 2px solid var(--gold);
+  }
+  .sticky-call a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+  }
+  .sticky-call-icon {
+    width: 32px; height: 32px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .subjects-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: flex; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      padding-top: 88px;
+      padding-bottom: 80px;
+      min-height: auto;
+    }
+    .hero-visual { display: none; }
+    .hero-title { font-size: clamp(2.6rem, 8vw, 4rem); }
+    .hero-subtitle { font-size: 1rem; max-width: 100%; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .hero-actions a { width: 100%; text-align: center; }
+
+    .subjects { padding: 64px 5%; }
+    .subjects-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .courses { padding: 64px 5%; }
+    .courses-grid { grid-template-columns: 1fr; }
+
+    .classes { padding: 64px 5%; }
+    .classes-row { grid-template-columns: 1fr; gap: 2.5rem; }
+
+    .location-section {
+      padding: 64px 5%;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .why-us { padding: 64px 5%; }
+    .why-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    footer {
+      flex-direction: column;
+      text-align: center;
+      padding-bottom: 80px;
+    }
+
+    .sticky-call { display: block; }
+  }
+
+  @media (max-width: 560px) {
+    nav { padding: 0 4%; }
+    .hero { padding: 88px 4% 80px; }
+
+    .hero-title { font-size: clamp(2.2rem, 9vw, 3rem); }
+
+    .subjects { padding: 56px 4%; }
+    .subjects-grid { grid-template-columns: 1fr; }
+
+    .courses { padding: 56px 4%; }
+    .course-card { padding: 1.75rem; }
+
+    .classes { padding: 56px 4%; }
+    .classes-visual { grid-template-columns: 1fr 1fr; }
+
+    .location-section { padding: 56px 4%; }
+    .location-card { padding: 2rem; }
+    .location-city { font-size: 2.2rem; }
+
+    .why-us { padding: 56px 4%; }
+    .why-grid { grid-template-columns: 1fr; }
+    .why-card { padding: 1.5rem; }
+    .why-num { font-size: 2.5rem; }
+
+    .section-title { font-size: clamp(1.75rem, 6vw, 2.5rem); }
+
+    footer { padding: 2rem 4% 80px; }
+  }
+
+  @media (max-width: 380px) {
+    .hero-title { font-size: 2rem; }
+    .hero-badge { font-size: 0.65rem; }
+    .btn-primary, .btn-outline { padding: 0.8rem 1.25rem; font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TRYAMBA<span>KAM</span></div>
+  <ul class="nav-links">
+    <li><a href="#subjects">Subjects</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:8917848586" class="nav-cta">Call Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#subjects" class="menu-link">Subjects</a>
+  <a href="#courses" class="menu-link">Courses</a>
+  <a href="#classes" class="menu-link">Classes</a>
+  <a href="#contact" class="menu-link">Contact</a>
+  <a href="tel:8917848586" class="mobile-cta">📞 Call Now — 8917848586</a>
+</div>
+
+<!-- STICKY CALL BAR -->
+<div class="sticky-call">
+  <a href="tel:8917848586">
+    <div class="sticky-call-icon">📞</div>
+    <span>Call to Enroll — 8917848586</span>
+  </a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Now in Unnao, Uttar Pradesh</div>
+    <h1 class="hero-title">
+      Excel in<br><em>IIT-JEE</em><br>&amp; <em>NEET-UG</em>
+    </h1>
+    <p class="hero-subtitle">
+      Foundation courses from Class IX to XII with the best professional teachers. 
+      Your path to India's premier institutes starts here.
+    </p>
+    <div class="hero-actions">
+      <a href="tel:8917848586" class="btn-primary">Enroll Now</a>
+      <a href="#courses" class="btn-outline">View Courses</a>
+    </div>
+    <div class="hero-phone">
+      <div class="phone-icon">📞</div>
+      <div>
+        <div style="font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-soft)">Call us today</div>
+        <strong>8917848586</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="crest-inner">
+        <div class="crest-name">TRYAMBAKAM</div>
+        <div style="font-size:0.7rem;color:rgba(255,255,255,0.7);margin-top:0.25rem;letter-spacing:0.08em">EXCELLENCE IN EDUCATION</div>
+      </div>
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Core Subjects</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">IX–XII</div>
+          <div class="stat-label">Classes Covered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Exam Tracks</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Commitment</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBJECTS -->
+<section class="subjects" id="subjects">
+  <div class="reveal">
+    <div class="section-tag">What We Teach</div>
+    <h2 class="section-title">Core Subjects</h2>
+    <p class="section-desc">Comprehensive coverage of all subjects required to crack IIT-JEE and NEET-UG with depth and clarity.</p>
+  </div>
+  <div class="subjects-grid reveal">
+    <div class="subject-card">
+      <div class="subject-icon">🔬</div>
+      <div class="subject-name">Biology</div>
+      <p class="subject-desc">In-depth study of life sciences, botany, zoology, and human physiology aligned with NEET-UG curriculum.</p>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">⚡</div>
+      <div class="subject-name">Physics</div>
+      <p class="subject-desc">Mechanics, electromagnetism, optics, modern physics — from fundamentals to advanced problem solving.</p>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">⚗️</div>
+      <div class="subject-name">Chemistry</div>
+      <p class="subject-desc">Organic, inorganic and physical chemistry with conceptual clarity and exam-focused practice.</p>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">📐</div>
+      <div class="subject-name">Mathematics</div>
+      <p class="subject-desc">Calculus, algebra, coordinate geometry, and more — building strong analytical foundations for IIT-JEE.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+  <div class="reveal">
+    <div class="section-tag">Programs Offered</div>
+    <h2 class="section-title" style="color:#fff">Our Courses</h2>
+    <p class="section-desc">Structured programs designed for serious aspirants targeting India's most competitive exams.</p>
+  </div>
+  <div class="courses-grid reveal">
+    <div class="course-card">
+      <div class="course-badge">Engineering Track</div>
+      <div class="course-name"><em>IIT-JEE</em><br>Foundation</div>
+      <p class="course-desc">Rigorous preparation for JEE Mains and Advanced. Deep focus on Physics, Chemistry and Mathematics with problem-solving workshops.</p>
+      <ul class="course-features">
+        <li>Physics, Chemistry, Mathematics</li>
+        <li>Regular mock tests &amp; analysis</li>
+        <li>Doubt-clearing sessions</li>
+        <li>Class IX to XII coverage</li>
+      </ul>
+    </div>
+    <div class="course-card">
+      <div class="course-badge">Medical Track</div>
+      <div class="course-name"><em>NEET-UG</em><br>Foundation</div>
+      <p class="course-desc">Comprehensive preparation for NEET-UG covering Biology, Physics and Chemistry. Aligned with NCERT with exam-focused additions.</p>
+      <ul class="course-features">
+        <li>Biology, Physics, Chemistry</li>
+        <li>NCERT-based deep study</li>
+        <li>Chapter-wise test series</li>
+        <li>Class IX to XII coverage</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSES -->
+<section class="classes" id="classes">
+  <div class="classes-row">
+    <div class="reveal">
+      <div class="section-tag">Eligibility</div>
+      <h2 class="section-title">Classes<br>IX to XII</h2>
+      <p class="section-desc" style="max-width:100%">Start building your foundation early. Our courses are designed for students from Class IX through XII, ensuring thorough preparation well before the exam.</p>
+      <a href="tel:8917848586" class="btn-primary" style="display:inline-block;margin-top:1.5rem">Speak to an Advisor</a>
+    </div>
+    <div class="classes-visual reveal">
+      <div class="class-pill featured">
+        <div class="class-roman">IX</div>
+        <div class="class-label">Foundation Start</div>
+      </div>
+      <div class="class-pill">
+        <div class="class-roman">X</div>
+        <div class="class-label">Core Building</div>
+      </div>
+      <div class="class-pill">
+        <div class="class-roman">XI</div>
+        <div class="class-label">Intensive Prep</div>
+      </div>
+      <div class="class-pill featured" style="background:var(--gold);border-color:var(--gold)">
+        <div class="class-roman" style="color:#fff">XII</div>
+        <div class="class-label" style="color:rgba(255,255,255,0.75)">Final Assault</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us">
+  <div class="reveal">
+    <div class="section-tag">Why Choose Us</div>
+    <h2 class="section-title">The Tryambakam<br>Difference</h2>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-title">Expert Faculty</div>
+      <p class="why-desc">Our teachers are seasoned professionals with proven track records in coaching IIT-JEE and NEET aspirants to success.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-title">Structured Curriculum</div>
+      <p class="why-desc">Meticulously designed course plans that cover every topic systematically from fundamentals to advanced levels.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-title">Regular Assessments</div>
+      <p class="why-desc">Frequent tests and performance reviews ensure students stay on track and weaknesses are addressed in time.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-title">Personal Attention</div>
+      <p class="why-desc">Small batch sizes mean every student gets the individual focus they need to clear concepts and build confidence.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">05</div>
+      <div class="why-title">Doubt Sessions</div>
+      <p class="why-desc">Dedicated doubt-clearing classes so no question goes unanswered and no concept remains unclear.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">06</div>
+      <div class="why-title">Early Foundation</div>
+      <p class="why-desc">Starting from Class IX gives students a 4-year advantage — building depth, not just last-minute preparation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION / CONTACT -->
+<section class="location-section" id="contact">
+  <div class="reveal">
+    <div class="section-tag">Location</div>
+    <h2 class="section-title">Find Us in<br>Unnao</h2>
+    <p class="section-desc">Tryambakam is now open in Unnao, Uttar Pradesh — bringing world-class IIT-JEE and NEET-UG coaching to your city.</p>
+    <p style="color:var(--text-soft);font-size:0.9rem;line-height:1.7;margin-top:1rem">
+      Reach out today to learn about batches, schedules, and enrollment. Our team is ready to guide you toward the right program.
+    </p>
+  </div>
+  <div class="location-card reveal">
+    <div class="location-city">Unnao</div>
+    <div class="location-state">UTTAR PRADESH, INDIA</div>
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div>
+        <div class="contact-label">MOBILE</div>
+        <div class="contact-value">8917848586</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">🏫</div>
+      <div>
+        <div class="contact-label">INSTITUTE</div>
+        <div class="contact-value">Tryambakam Coaching Centre</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📚</div>
+      <div>
+        <div class="contact-label">COURSES</div>
+        <div class="contact-value">IIT-JEE &amp; NEET-UG Foundation</div>
+      </div>
+    </div>
+    <a href="tel:8917848586" class="btn-primary" style="display:inline-block;margin-top:2rem;background:var(--gold);border-color:var(--gold)">
+      Call to Enroll →
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">TRYAMBA<span>KAM</span></div>
+    <div style="font-size:0.75rem;margin-top:0.25rem;color:rgba(255,255,255,0.35)">Excellence in Education · Unnao, UP</div>
+  </div>
+  <div class="footer-copy">© 2025 Tryambakam. All rights reserved.</div>
+  <div class="footer-contact">
+    📞 <strong>8917848586</strong> &nbsp;|&nbsp; IIT-JEE &amp; NEET-UG Coaching
+  </div>
+</footer>
+
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  document.querySelectorAll('.menu-link, .mobile-cta').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
